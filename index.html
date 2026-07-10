@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversario | 1 Año</title>
+    <!-- Fuentes Elegantes de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Paleta de Colores Pasteles */
+            --cream: #fdfbf7;
+            --soft-pink: #fadadd;
+            --lavender: #e6e6fa;
+            --dark-plum: #5d3a5a;
+            --muted-plum: #8e6d8a;
+            --white: #ffffff;
+            
+            /* Tipografías */
+            --font-cursive: 'Dancing Script', cursive;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: linear-gradient(135deg, var(--cream) 0%, var(--soft-pink) 50%, var(--lavender) 100%);
+            color: var(--dark-plum);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Tipografía Base */
+        h1, h2, .cursive {
+            font-family: var(--font-cursive);
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--dark-plum);
+            text-shadow: 1px 1px 3px rgba(255,255,255,0.7);
+            line-height: 1.1;
+        }
+
+        p.subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            color: var(--muted-plum);
+        }
+
+        /*=========================================
+          HERO SECTION & SPOTIFY CARD
+          =========================================*/
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .date {
+            font-family: var(--font-sans);
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            color: var(--muted-plum);
+        }
+
+        .spotify-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 340px;
+            box-shadow: 0 10px 30px rgba(93, 58, 90, 0.1);
+            margin: 2rem auto;
+            transition: transform 0.3s ease;
+        }
+
+        .spotify-card:active {
+            transform: scale(0.98);
+        }
+
+        .album-cover {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(93, 58, 90, 0.15);
+            margin-bottom: 1.5rem;
+        }
+
+        .album-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .track-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .track-text {
+            text-align: left;
+        }
+
+        .track-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .track-artist {
+            font-size: 0.9rem;
+            color: var(--muted-plum);
+        }
+
+        .heart-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--dark-plum);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .heart-icon svg:active {
+            transform: scale(1.2);
+        }
+
+        .progress-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 4px;
+            background: rgba(93, 58, 90, 0.2);
+            border-radius: 2px;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 30%; /* Controla el progreso visual aquí */
+            background: var(--dark-plum);
+            border-radius: 2px;
+        }
+
+        .progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            right: -4px;
+            top: -3px;
+            width: 10px;
+            height: 10px;
+            background: var(--white);
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .time-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--muted-plum);
+            font-weight: 600;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 0.5rem;
+        }
+
+        .controls svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--dark-plum);
+            cursor: pointer;
+        }
+
+        .controls .play-btn {
+            width: 56px;
+            height: 56px;
+            background: var(--dark-plum);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(93, 58, 90, 0.3);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .controls .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        .controls .play-btn svg {
+            fill: var(--white);
+            width: 28px;
+            height: 28px;
+            margin-left: 4px; /* Centrado visual fino para el botón play */
+        }
+
+        /* Indicador de Deslizamiento */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: bounce 2s infinite;
+            color: var(--muted-plum);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .scroll-indicator svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--muted-plum);
+            margin-top: 5px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /*=========================================
+          SCROLL-TRIGGERED GALLERY
+          =========================================*/
+        #gallery-section {
+            /* 400vh permite hacer un recorrido de scroll largo para transicionar imágenes */
+            height: 400vh; 
+            position: relative;
+        }
+
+        .sticky-container {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .sticky-container h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--dark-plum);
+            z-index: 2;
+            text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
+        }
+
+        .image-wrapper {
+            width: 100%;
+            max-width: 320px;
+            aspect-ratio: 4/5;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(93, 58, 90, 0.2);
+            position: relative;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            /* Transformación sutil en móvil para darle más dinamismo */
+            transform: perspective(800px) rotateX(2deg);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.4s ease;
+        }
+        
+        /*=========================================
+          FINAL ACTION SECTION (DOWNLOAD)
+          =========================================*/
+        .action-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(180deg, transparent 0%, rgba(250, 218, 221, 0.5) 100%);
+            position: relative;
+        }
+
+        .action-section h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .action-section p {
+            margin-bottom: 3rem;
+            color: var(--muted-plum);
+            font-size: 1.1rem;
+            line-height: 1.5;
+            max-width: 400px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--dark-plum);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 25px rgba(93, 58, 90, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 5px 15px rgba(93, 58, 90, 0.2);
+        }
+
+        .download-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        /* Elementos Decorativos */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255,255,255,0.8);
+            animation: twinkle 3s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /*=========================================
+          LOVE LETTER SECTION
+          =========================================*/
+        .love-letter {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+            background: linear-gradient(to bottom, var(--lavender) 0%, var(--soft-pink) 100%);
+            z-index: 1;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            margin: 0 auto;
+            max-width: 600px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        .letter-paper {
+            background: #fffdf8;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            transform: rotate(-2deg);
+            /* Efecto de papel de carta rayado */
+            background-image: repeating-linear-gradient(transparent, transparent 31px, rgba(93, 58, 90, 0.1) 31px, rgba(93, 58, 90, 0.1) 32px);
+            line-height: 32px;
+            border-radius: 4px;
+        }
+
+        .letter-paper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.05);
+            pointer-events: none;
+            border-radius: 4px;
+        }
+
+        .stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 60px;
+            background: #ffdbdb;
+            border: 2px dashed #dca3a3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transform: rotate(15deg);
+            z-index: 3;
+            color: #dca3a3;
+        }
+
+        .letter-paper h2 {
+            font-size: 2.5rem;
+            color: var(--dark-plum);
+            margin-bottom: 1.5rem;
+            text-align: left;
+            margin-top: 10px;
+            font-family: var(--font-cursive);
+        }
+
+        .letter-paper p {
+            font-size: 1.6rem;
+            color: var(--dark-plum);
+            margin-bottom: 0;
+            text-align: left;
+            font-family: var(--font-cursive);
+            font-weight: 600;
+            line-height: 32px;
+        }
+
+        /*=========================================
+          FLORAL DECORATIONS (DYNAMIC)
+          =========================================*/
+        .flowers-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floral-deco {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Ajustes para pantallas más grandes (Mobile First approach) */
+        @media (min-width: 768px) {
+            h1 { font-size: 4.5rem; }
+            .sticky-container h2 { font-size: 4rem; }
+            .action-section h2 { font-size: 4.5rem; }
+            .image-wrapper { max-width: 400px; }
+            .spotify-card { max-width: 380px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. SECCIÓN INICIAL: Hero & Tarjeta Spotify -->
+    <!-- Elemento de Audio (Oculto) -->
+    <audio id="bg-audio" loop>
+        <!-- SUGERENCIA: Asegúrate de tener tu archivo mp3 en la carpeta assets con el nombre cancion.mp3 -->
+        <source src="assets/tuyyo.webm" type="audio/mpeg">
+    </audio>
+
+    <section class="hero">
+
+        <div class="date">10 de Julio, 2025</div>
+        <h1>Feliz Aniversario</h1>
+        <p class="subtitle">Un año lleno de amor a tu lado, mi hermosa castorcita...</p>
+
+        <div class="spotify-card">
+            <div class="album-cover">
+                <!-- SUGERENCIA: Reemplaza esta imagen por una foto tuya y de tu novia juntos -->
+                <img src="assets/2782ef385d4e554405383b69ff09ceef.webp" alt="Portada de nuestro amor">
+            </div>
+            <div class="track-info">
+                <div class="track-text">
+                    <h3 class="track-title">Tu y yo</h3>
+                    <p class="track-artist">La Misma Gente</p>
+                </div>
+                <div class="heart-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill"></div>
+                </div>
+                <div class="time-info">
+                    <span>1:10</span>
+                    <span>3:45</span>
+                </div>
+            </div>
+            <div class="controls">
+                <!-- Iconos de control de reproducción -->
+                <svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                <div class="play-btn">
+                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            Desliza
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </div>
+    </section>
+
+    <!-- 2. SECCIÓN DE CARTA ROMÁNTICA -->
+    <section class="love-letter">
+        <div class="envelope-wrapper">
+            <div class="letter-paper">
+                <div class="stamp">❤</div>
+                <h2>Para mi castorcita...</h2>
+                <p>Cada día a tu lado ha sido una aventura increíble. Desde nuestras locuras hasta nuestros momentos más tiernos, no cambiaría ni un segundo de este primer año juntos. Eres mi persona favorita, mi refugio y la razón de mis sonrisas más sinceras.</p><br>
+                <p>Gracias por hacer mi mundo mucho más bonito y llenarlo de tanta felicidad. ¡Feliz primer aniversario, mi amor!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECCIÓN DE GALERÍA: Scroll-triggered -->
+    <section id="gallery-section">
+        <div class="sticky-container">
+            <h2>Para mi futura esposa</h2>
+            <div class="image-wrapper">
+                <img id="scroll-image" src="" alt="Nuestra foto especial">
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SECCIÓN FINAL: Botón de Descarga -->
+    <section class="action-section">
+        <h2>Un último detalle...</h2>
+        <p>Preparé algo especial para ti. Un pequeño resumen de este hermoso primer año juntos.</p>
+     <a href="assets\21c699e8e4c8a92b5ca2ceada457754f.mp4" download="video-aniversario.mp4" class="download-btn">
+            <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            Descargar Sorpresa
+        </a>
+    </section>
+
+    <script>
+
+        const images = [
+            'assets/WhatsApp Image 2026-07-09 at 10.47.04.jpeg', // Foto 1
+            'assets/WhatsApp Image 2026-07-09 at 10.47.05 (1).jpeg', // Foto 2
+            'assets/WhatsApp Image 2026-07-09 at 10.47.05 (2).jpeg', // Foto 3
+            'assets/WhatsApp Image 2026-07-09 at 10.47.05.jpeg', // Foto 4
+            'assets/WhatsApp Image 2026-07-09 at 10.51.09.jpeg'  // Foto 5
+        ];
+
+        // Inicializamos la primera imagen
+        const scrollImage = document.getElementById('scroll-image');
+        scrollImage.src = images[0];
+
+        // Lógica para detectar el scroll y cambiar de imagen
+        const gallerySection = document.getElementById('gallery-section');
+        let currentImageIndex = 0;
+
+        window.addEventListener('scroll', () => {
+            const rect = gallerySection.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            const sectionHeight = gallerySection.offsetHeight;
+
+            // Verificamos si la sección de galería está siendo visible y recorrida
+            if (rect.top <= 0 && rect.bottom >= windowHeight) {
+                // Distancia desplazada DENTRO de la sección
+                const scrollDistance = -rect.top;
+                // Distancia total disponible para hacer scroll interno
+                const scrollableDistance = sectionHeight - windowHeight;
+                // Progreso (valor de 0.0 a 1.0)
+                const progress = Math.max(0, Math.min(1, scrollDistance / scrollableDistance));
+                
+                // Mapeamos ese progreso a un índice válido de nuestro array de imágenes
+                const calculatedIndex = Math.min(images.length - 1, Math.floor(progress * images.length));
+                
+                // Si el índice cambia, actualizamos el src con una transición de opacidad
+                if (currentImageIndex !== calculatedIndex) {
+                    currentImageIndex = calculatedIndex;
+                    
+                    scrollImage.style.opacity = '0.4'; // Efecto desvanecido rápido
+                    setTimeout(() => {
+                        scrollImage.src = images[currentImageIndex];
+                        scrollImage.style.opacity = '1';
+                    }, 150);
+                }
+            } 
+            // Límites para que la imagen vuelva a la primera si subimos mucho, o a la última si bajamos mucho
+            else if (rect.top > 0 && currentImageIndex !== 0) {
+                currentImageIndex = 0;
+                scrollImage.src = images[0];
+            } else if (rect.bottom < windowHeight && currentImageIndex !== images.length - 1) {
+                currentImageIndex = images.length - 1;
+                scrollImage.src = images[images.length - 1];
+            }
+        });
+
+        /* =======================================================
+           LÓGICA INTERACTIVA OPCIONAL (Tarjeta Spotify)
+           ======================================================= */
+        
+        // Efecto del corazón (Like)
+        const heartIcon = document.querySelector('.heart-icon svg');
+        let isLiked = true;
+        heartIcon.addEventListener('click', () => {
+            isLiked = !isLiked;
+            if (isLiked) {
+                heartIcon.style.fill = 'var(--dark-plum)';
+            } else {
+                heartIcon.style.fill = 'transparent';
+                heartIcon.style.stroke = 'var(--dark-plum)';
+                heartIcon.style.strokeWidth = '2px';
+            }
+        });
+        
+        // Efecto del botón Play / Pause Y AUDIO
+        const playBtn = document.querySelector('.play-btn');
+        const bgAudio = document.getElementById('bg-audio');
+        let isPlaying = false;
+        playBtn.addEventListener('click', () => {
+            if (!isPlaying) {
+                // Cambia a icono de pausa
+                playBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+                playBtn.querySelector('svg').style.fill = 'var(--white)';
+                bgAudio.play().catch(e => console.log('El audio no pudo iniciar: ', e));
+                isPlaying = true;
+            } else {
+                // Cambia a icono de play
+                playBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+                playBtn.querySelector('svg').style.fill = 'var(--white)';
+                playBtn.querySelector('svg').style.marginLeft = '4px';
+                bgAudio.pause();
+                isPlaying = false;
+            }
+        });
+
+        // Agrega pequeños destellos aleatorios de fondo en la primera sección
+        const heroSection = document.querySelector('.hero');
+        for(let i = 0; i < 15; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = (Math.random() * 3) + 's';
+            heroSection.appendChild(sparkle);
+        }
+
+        // GENERADOR DE FLORES DINÁMICAS (Llenan toda la página)
+        const flowersContainer = document.createElement('div');
+        flowersContainer.className = 'flowers-container';
+        document.body.appendChild(flowersContainer);
+        
+        const flowerSVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <g fill="var(--muted-plum)" opacity="0.2">
+                <path d="M50,50 C30,30 20,0 50,20 C80,0 70,30 50,50 Z" transform="rotate(0 50 50)"/>
+                <path d="M50,50 C30,30 20,0 50,20 C80,0 70,30 50,50 Z" transform="rotate(72 50 50)"/>
+                <path d="M50,50 C30,30 20,0 50,20 C80,0 70,30 50,50 Z" transform="rotate(144 50 50)"/>
+                <path d="M50,50 C30,30 20,0 50,20 C80,0 70,30 50,50 Z" transform="rotate(216 50 50)"/>
+                <path d="M50,50 C30,30 20,0 50,20 C80,0 70,30 50,50 Z" transform="rotate(288 50 50)"/>
+            </g>
+            <circle cx="50" cy="50" r="8" fill="var(--muted-plum)" opacity="0.3"/>
+        </svg>`;
+
+        // Crear 30 flores en posiciones aleatorias
+        for(let i = 0; i < 30; i++) {
+            const flower = document.createElement('div');
+            flower.className = 'floral-deco';
+            flower.innerHTML = flowerSVG;
+            flower.style.top = Math.random() * 100 + '%';
+            flower.style.left = Math.random() * 100 + '%';
+            
+            // Variación de tamaño entre 40px y 100px
+            const size = Math.random() * 60 + 40;
+            flower.style.width = size + 'px';
+            flower.style.height = size + 'px';
+            
+            flower.style.transform = `rotate(${Math.random() * 360}deg)`;
+            flower.style.animationDelay = `${Math.random() * 5}s`;
+            flowersContainer.appendChild(flower);
+        }
+    </script>
+</body>
+</html>
